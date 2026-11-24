@@ -8,6 +8,9 @@
     <a href="https://www.typescriptlang.org"><img src="https://img.shields.io/badge/TypeScript-5.0-3178C6?style=flat-square&logo=typescript" alt="TypeScript" /></a>
     <a href="https://tailwindcss.com"><img src="https://img.shields.io/badge/Tailwind_CSS-4.0-38B2AC?style=flat-square&logo=tailwind-css" alt="Tailwind CSS" /></a>
     <a href="https://webrtc.org"><img src="https://img.shields.io/badge/WebRTC-Encrypted%20P2P-F36523?style=flat-square&logo=webrtc" alt="WebRTC Encrypted" /></a>
+    <a href="https://upstash.com/docs/redis"><img src="https://img.shields.io/badge/Upstash_Redis-Signaling_&_Rooms-00E9A3?style=flat-square&logo=redis&logoColor=white" alt="Upstash Redis" /></a>
+    <a href="https://upstash.com/docs/blob"><img src="https://img.shields.io/badge/Upstash_Blob-Encrypted_Relay-00E9A3?style=flat-square&logo=icloud&logoColor=white" alt="Upstash Blob" /></a>
+    <img src="https://img.shields.io/badge/PWA-Offline_Installable-5A0FC8?style=flat-square&logo=pwa&logoColor=white" alt="PWA Installable" />
   </p>
 
   <h3>Instant, Zero-Login File &amp; Text Sharing Between Any Device.</h3>
@@ -63,6 +66,23 @@
 
 ---
 
+## 🛠️ Tech Stack & Key Technologies
+
+| Domain / Layer | Technology | Role in QuickSend |
+| :--- | :--- | :--- |
+| **Framework & Engine** | [Next.js 16](https://nextjs.org/) (App Router, Turbopack) & [React 19](https://react.dev/) | High-performance serverless web framework with sub-second hot reloads. |
+| **Language & Styling** | [TypeScript 5](https://www.typescriptlang.org/) & [Tailwind CSS 4](https://tailwindcss.com/) | Strict type safety, minimal footprint, and responsive fluid dark/light design. |
+| **Direct P2P Transport** | [WebRTC DataChannel](https://webrtc.org/) (SCTP) | Direct peer-to-peer binary streaming with adaptive backpressure and host-candidate priority. |
+| **Signaling & Room Coordination** | [Upstash Redis](https://upstash.com/docs/redis) (Serverless REST) | Real-time WebRTC SDP exchange, candidate signaling, and atomic room state with automatic TTL expiry. |
+| **Encrypted Relay Storage** | [Upstash Blob](https://upstash.com/docs/blob) (`@upstash/blob`) | Zero-knowledge fallback storage for Mode 1 internet transfers when direct P2P is blocked by symmetric NATs. |
+| **End-to-End Cryptography** | [Web Crypto API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API) (AES-GCM 256) | Client-side chunk-level encryption before relay uploads — server never sees plain data or decryption keys. |
+| **Offline Optical Signaling** | Binary Base32 `Q4` Codec, Base45 (RFC 9285), [`qrcode.react`](https://github.com/zpao/qrcode.react), [`html5-qrcode`](https://github.com/mebjas/html5-qrcode) | Pure camera-to-camera SDP offer/answer handshakes and air-gapped QR file streaming without internet. |
+| **Acoustic Audio Transfer** | Web Audio API (FSK Audio Modem) | Experimental near-ultrasonic (18–20 kHz) data transmission via device speaker and microphone. |
+| **PWA & Offline Execution** | Service Worker & Web App Manifest | Standalone 1-click installable web app across desktop and mobile with offline asset caching. |
+| **Testing & Quality** | [Vitest](https://vitest.dev/), Happy-DOM, ESLint 9 | Isolated unit testing for cryptographic chunking, signaling protocols, and component state. |
+
+---
+
 ## 💻 Quick Start & Local Setup
 
 ```bash
@@ -84,7 +104,9 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 ## 🔒 Privacy & Security
 
 - **Direct Memory & Disk:** Transferred chunks stream straight to your local disk or memory without server storage.
-- **End-to-End Encrypted:** WebRTC transfers are encrypted end-to-end between browsers.
+- **End-to-End Encrypted:** WebRTC transfers are encrypted end-to-end between browsers using DTLS-SRTP.
+- **Zero-Knowledge Cloud Relay:** When direct P2P is blocked by symmetric NATs, chunks are encrypted with client-side AES-GCM 256 before uploading to Upstash Blob and automatically destroyed after 24 hours.
+- **Ephemeral Signaling:** Room codes and WebRTC negotiation packets in Upstash Redis expire automatically via short TTLs and are never persisted to a database.
 - **Air-Gapped Optical Mode:** Mode 5 uses pure visual light (screen to camera) for isolated environments.
 - **Zero Tracking:** No tracking cookies, user profiling, or third-party ads.
 

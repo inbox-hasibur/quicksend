@@ -1108,3 +1108,14 @@
   - Tested Q4 encoding/decoding round-trip (<150 chars, zero colons/pipes, RFC 4566 section ordering, candidate filtering).
   - Tested 1-char typo error detection and case-insensitive hyphen-ignoring decoding.
   - Verified 0 TypeScript compilation errors (`npx tsc --noEmit`), 0 ESLint warnings/errors (`npm run lint`), and 22/22 tests passing across both targeted test suites.
+
+### Fix 31 (2026-11-24): Single-line hero title typography & README tech stack documentation
+- [x] Hero Title Sizing & Single-Line Layout (`src/app/page.tsx`):
+  - Refactored `h1` hero title font size from `text-2xl sm:text-3xl md:text-4xl` to `text-lg sm:text-2xl md:text-3xl sm:whitespace-nowrap`.
+  - Expanded hero container max width from `max-w-xl` to `max-w-2xl sm:max-w-3xl mx-auto`, ensuring "A universal quick file transfer webapp." stays cleanly on a single line on desktop and tablet screens without awkward line breaks.
+- [x] Comprehensive Tech Stack in README (`README.md`):
+  - Added official shields badges for Upstash Redis, Upstash Blob, and PWA Installable in the header banner.
+  - Added dedicated `## 🛠️ Tech Stack & Key Technologies` section documenting Upstash Redis (serverless signaling & ephemeral rooms), Upstash Blob (`@upstash/blob` encrypted relay fallback), Web Crypto API (client-side AES-GCM 256), WebRTC DataChannel, Binary Base32 `Q4` / Base45 optical codecs, FSK audio modem, and PWA offline architecture.
+  - Expanded Privacy & Security section to clarify zero-knowledge client encryption for relay chunks and TTL-based ephemeral signaling in Redis.
+- [x] Verification Gate:
+  - Verified 0 TypeScript errors (`npx tsc --noEmit`), 0 ESLint warnings/errors (`npm run lint`), and 22/22 passing tests in Vitest.

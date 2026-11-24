@@ -11,8 +11,8 @@ export default function Home() {
       {/* Main Hub Content & Adaptive Workspace */}
       <div className="w-full max-w-4xl flex flex-col items-center flex-1 justify-center py-2 space-y-6">
         {/* Minimal Hero Section */}
-        <div className="text-center max-w-xl">
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight mb-2 leading-tight text-[var(--text)]">
+        <div className="text-center max-w-2xl sm:max-w-3xl mx-auto">
+          <h1 className="text-lg sm:text-2xl md:text-3xl font-extrabold tracking-tight mb-2 leading-tight sm:whitespace-nowrap text-[var(--text)]">
             A universal quick file transfer webapp.
           </h1>
 
