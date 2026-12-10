@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# secure-my-env
+.env
+.env.*
+!.env.enc
+!.env.example
