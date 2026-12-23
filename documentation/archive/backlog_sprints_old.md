@@ -1119,3 +1119,13 @@
   - Expanded Privacy & Security section to clarify zero-knowledge client encryption for relay chunks and TTL-based ephemeral signaling in Redis.
 - [x] Verification Gate:
   - Verified 0 TypeScript errors (`npx tsc --noEmit`), 0 ESLint warnings/errors (`npm run lint`), and 22/22 passing tests in Vitest.
+
+### Fix 32 (2026-12-23): Offline native apps (Android APK, Windows/macOS/Linux Desktop, iOS IPA) & footer downloads
+- [x] Non-invasive static offline bundle builder (`scripts/build-offline-web.mjs`) and multi-platform icon generator (`scripts/generate-icons.py`).
+- [x] Native Android app (`android/`): offline WebView APK served via `https://appassets.androidplatform.net/` with camera, microphone, file picker, Blob download bridge, and optional online `/api/*` forwarding (`android/build-apk.sh`).
+- [x] Native Desktop app (`desktop/`): standalone Electron wrapper serving bundled offline assets over `127.0.0.1` with optional API proxying, targeting Windows portable `.exe`, macOS `.dmg`, and Linux `.AppImage`/`.deb`.
+- [x] Native iOS app (`ios/`): SwiftUI `WKWebView` + `Network.framework` loopback server project (`project.yml`) for unsigned `.ipa` sideload builds.
+- [x] Cross-platform release workflow (`.github/workflows/build-apps.yml`) publishing all platform packages and SHA-256 checksums to GitHub Releases.
+- [x] Footer download showcase (`src/lib/downloads.ts`, `src/components/AppDownloads.tsx`, wired into `src/app/page.tsx`) with Android, Windows, macOS, Linux, and iOS logos, OS detection highlight, and direct download links.
+- [x] Unit tests added (`src/lib/__tests__/downloads.test.ts`, `src/components/__tests__/AppDownloads.test.tsx`).
+- [x] Added crisp 192px/512px PNG icons to `src/app/manifest.ts` and updated `.gitignore`.

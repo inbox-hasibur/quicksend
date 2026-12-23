@@ -1,0 +1,27 @@
+name: QuickSend
+options:
+  bundleIdPrefix: com.quicksend
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  QuickSend:
+    type: application
+    platform: iOS
+    sources:
+      - path: QuickSend
+        excludes:
+          - www
+      - path: QuickSend/www
+        buildPhase: resources
+        type: folder
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.quicksend.app
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.9"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        INFOPLIST_FILE: QuickSend/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGNING_ALLOWED: NO

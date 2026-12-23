@@ -687,9 +687,21 @@ flowchart TD
 | `src/lib/__tests__/signalStore.test.ts` | `signalStore.ts` | Memory and Redis signaling store adapters, room creation, TTL expiration, and capacity limits. |
 | `src/lib/__tests__/transferEstimate.test.ts` | `transferEstimate.ts` | Dynamic duration calculation across transfer channels and payload sizes. |
 | `src/lib/__tests__/ultrasonicStream.test.ts` | `ultrasonicStream.ts` | FSK sound nibble encoding, frequency tone mapping, tone classification, and decoding. |
+| `src/components/__tests__/AppDownloads.test.tsx` | `AppDownloads.tsx` | Footer offline app download cards for Android, Windows, macOS, Linux, and iOS with logos and release URLs. |
+| `src/lib/__tests__/downloads.test.ts` | `downloads.ts` | Platform download metadata URLs, iOS sideload guidance note, and OS user-agent detection. |
 | `src/lib/__tests__/wifiQr.test.ts` | `wifiQr.ts` | Standard Wi-Fi credential QR string formatting, escaping, and authentication flags. |
 
 ---
 
-## 4. Sprint & Maintenance Status: All Sprints & Fixes Verified
-All historical sprints and recent production maintenance fixes (Fix 1: PeerJS 15s watchdog; Fix 2: README simplification; Fix 3: Encrypted cloud relay backend core; Fix 4: Upload token rate limiting, cron cleanup, CSP & SW hardening; Fix 5: Encrypted cloud relay UI, client PBKDF2/AES-GCM encryption, `#rc=` PIN fragment appending, and live ExpressTURN + Upstash Redis integration) are fully implemented, verified with 289 passing unit tests across 46 test suites, zero lint warnings, and clean production Turbopack build.
+## 4. Native Offline Packaging (`android/`, `desktop/`, `ios/`, `scripts/`, `.github/workflows/`)
+- `scripts/generate-icons.py`: Generates crisp multi-platform app icons (`android/res/mipmap-*`, `desktop/build/icon.{png,ico}`, `ios/.../icon-1024.png`, `public/icon-{192,512}.png`) from `public/icon.svg`.
+- `scripts/build-offline-web.mjs`: Builds a non-invasive static offline export in `build/offline-web/` via a temporary staging directory without modifying locked files or API routes.
+- `android/`: Pure native Android SDK WebView app (`MainActivity.java`, `AndroidManifest.xml`, `build-apk.sh`) serving bundled offline assets over `https://appassets.androidplatform.net/` with native camera/mic/file-picker/download bridges and optional online `/api/*` forwarding.
+- `desktop/`: Standalone Electron desktop app (`main.js`, `preload.js`, `package.json`) serving bundled offline assets over `127.0.0.1` for Windows (`.exe`), macOS (`.dmg`), and Linux (`.AppImage`, `.deb`).
+- `ios/`: Native SwiftUI `WKWebView` + `Network.framework` loopback server (`LocalServer.swift`, `QuickSendApp.swift`, `project.yml`) for unsigned `.ipa` sideload builds.
+- `.github/workflows/build-apps.yml`: Cross-platform release pipeline publishing signed Android APK, Windows EXE, macOS DMG, Linux AppImage/DEB, iOS unsigned IPA, and `SHA256SUMS.txt` to GitHub Releases.
+
+---
+
+## 5. Sprint & Maintenance Status: All Sprints & Fixes Verified
+All historical sprints and recent production maintenance fixes (Fix 1: PeerJS 15s watchdog; Fix 2: README simplification; Fix 3: Encrypted cloud relay backend core; Fix 4: Upload token rate limiting, cron cleanup, CSP & SW hardening; Fix 5: Encrypted cloud relay UI, client PBKDF2/AES-GCM encryption, `#rc=` PIN fragment appending, and live ExpressTURN + Upstash Redis integration) are fully implemented. Cross-platform offline native apps and the footer download section were added in Fix 32.

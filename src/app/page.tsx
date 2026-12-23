@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { ModeSelector } from "@/components/ModeSelector";
 import { AppHeader } from "@/components/AppHeader";
+import { AppDownloads } from "@/components/AppDownloads";
 
 export default function Home() {
   return (
@@ -32,6 +33,9 @@ export default function Home() {
           <ModeSelector />
         </Suspense>
       </div>
+
+      {/* Offline Native Apps Download Section */}
+      <AppDownloads />
 
       {/* Redesigned Minimal Clean Footer */}
       <footer className="w-full max-w-4xl pt-6 sm:pt-8 pb-4 mt-6 sm:mt-8 border-t border-[var(--border-hairline)] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--text-muted)]">
