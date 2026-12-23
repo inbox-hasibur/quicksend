@@ -2,6 +2,8 @@
   "name": "quicksend-desktop",
   "version": "1.0.0",
   "description": "QuickSend offline-capable desktop app for Windows, macOS, and Linux",
+  "homepage": "https://quicksend.vercel.app",
+  "desktopName": "quicksend",
   "main": "main.js",
   "author": "IncodeBD",
   "license": "MIT",
